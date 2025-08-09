@@ -1,0 +1,9 @@
+# cloudbuild.yaml
+steps:
+# Run the Infrastructure Manager "apply" command
+- name: 'gcr.io/cloud-builders/gcloud'
+  args: ['alpha', 'infrastructure', 'manager', 'apply',
+         '--local-source=.', # Use the current directory as the source
+         '--project=singular-style-462604-p1',
+         '--location=us-central1',
+         '--deployment-id=my-github-deployment']
